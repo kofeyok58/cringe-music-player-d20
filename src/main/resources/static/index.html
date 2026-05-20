@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cringe Volume Player - D20 Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+<div class="container">
+    <h1>🎲 CRINGE VOLUME PLAYER 🎲</h1>
+    <p class="subtitle">Управление громкостью через БРОСОК D20</p>
+
+    <div class="player-card">
+        <div class="upload-section">
+            <input type="file" id="audioFile" accept="audio/*">
+            <button id="uploadBtn" class="btn btn-upload">📤 Загрузить</button>
+        </div>
+
+        <div class="audio-player">
+            <audio id="audioElement" controls></audio>
+        </div>
+
+        <div class="controls">
+            <button id="playBtn" class="btn btn-play">▶ Play</button>
+            <button id="stopBtn" class="btn btn-stop">⏹ Stop</button>
+        </div>
+
+        <div class="cringe-volume">
+            <h3>🎲 D20 REGULATOR VOLUME 🎲</h3>
+
+            <div id="dice3dContainer"></div>
+
+            <div class="roll-button-wrapper">
+                <div class="coin-3d" id="coinIcon">
+                    <div class="coin-inner">
+                        <div class="coin-front">
+                            <div class="coin-text">ГРОМЧЕ</div>
+                        </div>
+                        <div class="coin-back">
+                            <div class="coin-text">ТИШЕ</div>
+                        </div>
+                    </div>
+                </div>
+                <button id="rollDiceBtn" class="btn btn-dice">🎲 КИНУТЬ D20! 🎲</button>
+            </div>
+
+            <div class="last-roll" id="lastRoll">
+                🎲 Нажми на кубик или кнопку, чтобы изменить громкость
+            </div>
+
+            <div class="volume-display">
+                <div class="volume-bar-container">
+                    <div class="volume-bar" id="volumeBar"></div>
+                </div>
+                <div class="volume-text">
+                    🔊 Громкость: <span id="volumeValue">50</span>%
+                </div>
+            </div>
+        </div>
+
+        <div class="status">
+            <strong>Статус:</strong> <span id="statusText">Ожидание</span>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="dice3d.js"></script>
+<script type="module" src="coin.js"></script>
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
